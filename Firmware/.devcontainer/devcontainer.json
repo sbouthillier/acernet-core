@@ -1,0 +1,27 @@
+{
+  "name": "acer-core (Zephyr 4.3.0)",
+  "image": "ghcr.io/sbouthillier/embedded-zephyr:v1.0.0",
+  "remoteUser": "developer",
+
+  // On monte tout le dépôt (le parent de Firmware/) pour que git y trouve .git,
+  // DANS le workspace west de l'image : `west build` y trouve Zephyr et le SDK.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/home/developer/zephyr-workspace/acernet-core,type=bind",
+  "workspaceFolder": "/home/developer/zephyr-workspace/acernet-core/Firmware",
+
+  "remoteEnv": {
+    "ZEPHYR_BASE": "/home/developer/zephyr-workspace/zephyr"
+  },
+
+  "postStartCommand": "git config --global --add safe.directory /home/developer/zephyr-workspace/acernet-core",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "plorefice.devicetree",
+        "trond-snekvik.kconfig-lang",
+        "twxs.cmake"
+      ]
+    }
+  }
+}

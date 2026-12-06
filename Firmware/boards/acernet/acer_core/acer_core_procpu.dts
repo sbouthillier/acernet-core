@@ -1,0 +1,117 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * AcerCore : ESP32-S3-WROOM-1-N4 (4 Mo flash, sans PSRAM) + Wio-SX1262.
+ */
+/dts-v1/;
+
+#include <espressif/esp32s3/esp32s3_wroom_n4.dtsi>
+#include <espressif/partitions_0x0_amp.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/lora/sx126x.h>
+#include "acer_core-pinctrl.dtsi"
+
+/ {
+	compatible = "espressif,esp32s3";
+	model = "AcerCore ESP32-S3 LoRa Core module PROCPU";
+
+	aliases {
+		led0 = &led0;
+		sw0 = &button0;
+		lora0 = &lora0;
+		uart-0 = &uart0;
+		watchdog0 = &wdt0;
+	};
+
+	chosen {
+		zephyr,sram = &sram1;
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,bt-hci = &esp32_bt_hci;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		/* D1 (verte) via R2 130R sur IO48 */
+		led0: led_0 {
+			gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
+			label = "Green LED";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		/* S2 USER sur IO0 (strap BOOT), pas de pull-up externe */
+		button0: button_0 {
+			gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "USER Button";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+/* USB Serial/JTAG (pads USB_D+/USB_D-) : console + flash */
+&usb_serial {
+	status = "okay";
+};
+
+&uart0 {
+	current-speed = <115200>;
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-0 = <&spim2_default>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;		/* LORA_NSS  - IO9 */
+	status = "okay";
+
+	lora0: lora@0 {
+		compatible = "semtech,sx1262";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(8)>;
+		reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;	/* LORA_RST  - IO10 */
+		busy-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;	/* LORA_BUSY - IO11 */
+		dio1-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;	/* LORA_DIO  - IO47 */
+		rx-enable-gpios = <&gpio0 21 GPIO_ACTIVE_HIGH>;	/* RF_SW1    - IO21 */
+		dio2-tx-enable;
+		dio3-tcxo-voltage = <SX126X_DIO3_TCXO_1V8>;
+		tcxo-power-startup-delay-ms = <5>;
+	};
+};
+
+&wdt0 {
+	status = "okay";
+};
+
+&trng0 {
+	status = "okay";
+};
+
+&coretemp {
+	status = "okay";
+};
+
+&wifi {
+	status = "okay";
+};
+
+&esp32_bt_hci {
+	status = "okay";
+};

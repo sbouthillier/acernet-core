@@ -1,0 +1,8 @@
+identifier: acer_core/esp32s3/appcpu
+name: AcerCore APPCPU
+type: mcu
+arch: xtensa
+toolchain:
+  - zephyr
+supported:
+  - uart

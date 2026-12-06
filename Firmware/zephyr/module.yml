@@ -1,0 +1,5 @@
+# Déclare ce dépôt comme module Zephyr : expose nos boards, bindings et drivers.
+build:
+  settings:
+    board_root: .
+    dts_root: .

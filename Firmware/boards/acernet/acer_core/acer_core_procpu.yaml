@@ -1,0 +1,14 @@
+identifier: acer_core/esp32s3/procpu
+name: AcerCore PROCPU
+type: mcu
+arch: xtensa
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart
+  - spi
+  - lora
+  - watchdog
+  - entropy
+  - netif:wifi
