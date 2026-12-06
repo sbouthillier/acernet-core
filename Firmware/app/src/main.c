@@ -1,41 +1,60 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Étape 1 : test du bouton, de la LED et du câblage du SX1262.
+ *   - appui court  : flash de la LED
+ *   - appui long   : relance le test LoRa
  */
 
 #include <zephyr/kernel.h>
-#include <zephyr/device.h>
-#include <zephyr/drivers/gpio.h>
-#include <zephyr/drivers/lora.h>
 #include <zephyr/logging/log.h>
+
+#include "button.h"
+#include "led.h"
+#include "lora_test.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
-#if defined(CONFIG_LORA)
-static const struct device *const lora = DEVICE_DT_GET(DT_ALIAS(lora0));
-#endif
+static bool lora_ready;
+
+static void run_lora_test(void)
+{
+	int ret;
+
+	led_set_pattern(LED_PATTERN_ON);
+
+	ret = lora_ready ? lora_test_run() : -ENODEV;
+
+	led_set_pattern(ret == 0 ? LED_PATTERN_HEARTBEAT : LED_PATTERN_ERROR);
+}
 
 int main(void)
 {
-	LOG_INF("acer-core demarre sur %s", CONFIG_BOARD_TARGET);
+	enum button_event evt;
+	int64_t duration_ms;
+	unsigned int presses = 0;
 
-	if (!gpio_is_ready_dt(&led) ||
-	    gpio_pin_configure_dt(&led, GPIO_OUTPUT_INACTIVE) < 0) {
-		LOG_ERR("LED indisponible");
+	LOG_INF("acer-core : test materiel (%s)", CONFIG_BOARD_TARGET);
+
+	if (led_init() < 0) {
 		return 0;
 	}
 
-#if defined(CONFIG_LORA)
-	if (device_is_ready(lora)) {
-		LOG_INF("Radio %s prete", lora->name);
-	} else {
-		LOG_ERR("Radio LoRa non initialisee");
-	}
-#endif
+	lora_ready = (lora_test_init() == 0);
+	run_lora_test();
 
-	while (1) {
-		gpio_pin_toggle_dt(&led);
-		k_sleep(K_MSEC(500));
+	LOG_INF("Appui court : flash LED / appui long (>= 1 s) : relance du test LoRa");
+
+	while (button_wait_event(&evt, &duration_ms) == 0) {
+		presses++;
+
+		if (evt == BUTTON_SHORT_PRESS) {
+			LOG_INF("Bouton : appui court #%u (%lld ms)", presses, duration_ms);
+			led_flash();
+		} else {
+			LOG_INF("Bouton : appui long #%u (%lld ms)", presses, duration_ms);
+			run_lora_test();
+		}
 	}
 
 	return 0;
