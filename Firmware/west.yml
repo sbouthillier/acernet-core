@@ -1,0 +1,24 @@
+# Manifeste west du projet.
+#
+# Le Dev Container redirige le workspace west de l'image vers ce fichier
+# (voir .devcontainer/devcontainer.json). La révision de Zephyr et les modules
+# de base doivent rester alignés sur l'image embedded-zephyr ; on n'ajoute ici
+# que les modules propres au projet.
+manifest:
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject
+      revision: v4.3.0          # = ZEPHYR_RTOS_VERSION de l'image
+      clone-depth: 1
+      import:
+        name-allowlist:
+          # Modules déjà présents dans l'image
+          - picolibc
+          - hal_espressif
+          - hal_st
+          # Modules propres au projet
+          - loramac-node        # pilote LoRa SX126x

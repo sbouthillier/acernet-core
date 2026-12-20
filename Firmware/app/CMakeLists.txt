@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.20.0)
 
-# Firmware/ est un module Zephyr (zephyr/module.yml) : il fournit le board
-# acer_core et nos bindings devicetree.
-list(APPEND ZEPHYR_EXTRA_MODULES ${CMAKE_CURRENT_LIST_DIR}/..)
+# Firmware/ est le manifeste west du workspace : west le découvre comme module
+# Zephyr (zephyr/module.yml), ce qui fournit le board acer_core et nos bindings.
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(acer_core_app)

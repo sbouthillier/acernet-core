@@ -12,6 +12,10 @@
     "ZEPHYR_BASE": "/home/developer/zephyr-workspace/zephyr"
   },
 
+  // Redirige le workspace west de l'image vers Firmware/west.yml, puis récupère
+  // les modules propres au projet (Zephyr et les modules de l'image sont déjà là).
+  "postCreateCommand": "cd /home/developer/zephyr-workspace && west config manifest.path acernet-core/Firmware && west config manifest.file west.yml && west update --narrow -o=--depth=1",
+
   "postStartCommand": "git config --global --add safe.directory /home/developer/zephyr-workspace/acernet-core",
 
   "customizations": {

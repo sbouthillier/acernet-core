@@ -11,7 +11,10 @@ La configuration est dans `Firmware/.devcontainer/` et `Firmware/.vscode/`.
 1. Ouvrir le dossier `Firmware/` dans VSCode, puis *Dev Containers: Reopen in Container*.
 2. Tout le dépôt est monté dans `/home/developer/zephyr-workspace/acernet-core` (pour que git
    fonctionne), c'est-à-dire dans le workspace west de l'image : `west` y trouve Zephyr directement.
-3. Compiler : menu *Terminal > Run Build Task…* ou `Cmd+Shift+P` → *Tasks: Run Build Task* (tâche *Zephyr: Build*), ou dans le terminal du conteneur :
+3. À la création du conteneur, le workspace west de l'image est redirigé vers
+   `Firmware/west.yml` et `west update` récupère les modules propres au projet
+   (`loramac-node`). **La révision de Zephyr dans `west.yml` doit rester celle de l'image.**
+4. Compiler : menu *Terminal > Run Build Task…* ou `Cmd+Shift+P` → *Tasks: Run Build Task* (tâche *Zephyr: Build*), ou dans le terminal du conteneur :
 
    ```sh
    west build -d build -b acer_core/esp32s3/procpu app
@@ -31,11 +34,12 @@ python3 -m serial.tools.miniterm /dev/cu.usbmodemXXXX 115200   # console
 
 ```
 Firmware/
+├── west.yml                  # Manifeste west : Zephyr v4.3.0 + modules du projet
 ├── .devcontainer/            # Dev Container (image embedded-zephyr)
 ├── .vscode/                  # Tâches build/menuconfig, IntelliSense
 ├── zephyr/module.yml         # Module Zephyr : expose le board et les bindings (board_root, dts_root)
 ├── app/                      # Application principale
-│   ├── CMakeLists.txt        # Ajoute Firmware/ à ZEPHYR_EXTRA_MODULES
+│   ├── CMakeLists.txt
 │   ├── prj.conf
 │   ├── boards/               # Overlays / .conf spécifiques à un board
 │   └── src/main.c
