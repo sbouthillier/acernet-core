@@ -557,7 +557,7 @@
 			)
 		)
 	)
-	(footprint "SB_Button_Switch_SMD:SW_SKRPABE010"
+	(footprint "SB_Button_Switch_SMD:SW_SPST_Alps_SKRPABE010"
 		(layer "F.Cu")
 		(uuid "22094969-213f-4507-9572-758cda7bfd44")
 		(at 148.54 108.28 90)
@@ -866,7 +866,7 @@
 			(uuid "16e275fa-768f-4ff5-81cc-7db07060e024")
 		)
 		(embedded_fonts no)
-		(model "${SB_LIB_DIR}/3d-models/SB_Button_Switch_SMD.3dshapes/SKRPABE010.step"
+		(model "${SB_LIB_DIR}/3d-models/SB_Button_Switch_SMD.3dshapes/SW_SPST_Alps_SKRPABE010.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1276,7 +1276,7 @@
 			)
 		)
 	)
-	(footprint "SB_RF_Module:Wio-SX1262-SB"
+	(footprint "SB_RF_Module:Seeed_Wio-SX1262"
 		(layer "F.Cu")
 		(uuid "55a8b579-2a22-4782-84e7-d64c73ece03d")
 		(at 144.73625 104.14 180)
@@ -1292,7 +1292,7 @@
 				)
 			)
 		)
-		(property "Value" "WIO-SX1262"
+		(property "Value" "Wio-SX1262"
 			(at 5.334 -4.572 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1665,7 +1665,7 @@
 			(uuid "85b8ced9-cf4a-43ff-ab33-e77259cb272d")
 		)
 		(embedded_fonts no)
-		(model "${SB_LIB_DIR}/3d-models/SB_RF_Module.3dshapes/Wio-SX1262.step"
+		(model "${SB_LIB_DIR}/3d-models/SB_RF_Module.3dshapes/Seeed_Wio-SX1262.step"
 			(offset
 				(xyz 0 0 1)
 			)
@@ -3307,7 +3307,7 @@
 			)
 		)
 	)
-	(footprint "SB_Button_Switch_SMD:SW_SKRPABE010"
+	(footprint "SB_Button_Switch_SMD:SW_SPST_Alps_SKRPABE010"
 		(layer "F.Cu")
 		(uuid "917fc560-429b-4fb0-ba53-8d378784ff68")
 		(at 129.44 108.3021 -90)
@@ -3616,7 +3616,7 @@
 			(uuid "9bb46bb9-b0b6-4221-8b4d-67df9b7122c2")
 		)
 		(embedded_fonts no)
-		(model "${SB_LIB_DIR}/3d-models/SB_Button_Switch_SMD.3dshapes/SKRPABE010.step"
+		(model "${SB_LIB_DIR}/3d-models/SB_Button_Switch_SMD.3dshapes/SW_SPST_Alps_SKRPABE010.step"
 			(offset
 				(xyz 0 0 0)
 			)

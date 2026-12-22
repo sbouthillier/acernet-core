@@ -2248,7 +2248,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "SKRPABE010:SW_SKRPABE010"
+			(property "Footprint" "SB_Button_Switch_SMD:SW_SPST_Alps_SKRPABE010"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2452,7 +2452,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SB_RF_Module:WIO-SX1262-SB"
+		(symbol "SB_RF_Module:Wio-SX1262"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2468,7 +2468,7 @@
 					)
 				)
 			)
-			(property "Value" "WIO-SX1262"
+			(property "Value" "Wio-SX1262"
 				(at 10.922 -12.954 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2478,7 +2478,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SB_RF_Module:Wio-SX1262-SB"
+			(property "Footprint" "SB_RF_Module:Seeed_Wio-SX1262"
 				(at -5.08 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2511,7 +2511,7 @@
 					)
 				)
 			)
-			(symbol "WIO-SX1262-SB_0_1"
+			(symbol "Wio-SX1262_0_1"
 				(rectangle
 					(start -10.16 11.43)
 					(end 10.16 -11.43)
@@ -2524,7 +2524,7 @@
 					)
 				)
 			)
-			(symbol "WIO-SX1262-SB_1_1"
+			(symbol "Wio-SX1262_1_1"
 				(pin input line
 					(at -12.7 8.89 0)
 					(length 2.54)
@@ -5663,7 +5663,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SB_Button_Switch_SMD:SW_SKRPABE010"
+		(property "Footprint" "SB_Button_Switch_SMD:SW_SPST_Alps_SKRPABE010"
 			(at 137.16 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -8595,7 +8595,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SB_Button_Switch_SMD:SW_SKRPABE010"
+		(property "Footprint" "SB_Button_Switch_SMD:SW_SPST_Alps_SKRPABE010"
 			(at 137.16 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -9320,7 +9320,7 @@
 		)
 	)
 	(symbol
-		(lib_id "SB_RF_Module:WIO-SX1262-SB")
+		(lib_id "SB_RF_Module:Wio-SX1262")
 		(at 243.84 63.5 0)
 		(unit 1)
 		(body_style 1)
@@ -9341,7 +9341,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "WIO-SX1262"
+		(property "Value" "Wio-SX1262"
 			(at 248.92 76.962 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9352,7 +9352,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SB_RF_Module:Wio-SX1262-SB"
+		(property "Footprint" "SB_RF_Module:Seeed_Wio-SX1262"
 			(at 238.76 60.96 0)
 			(hide yes)
 			(show_name no)
